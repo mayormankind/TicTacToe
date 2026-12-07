@@ -6,20 +6,24 @@
 
 :root {
   --primary-color: #d86e31;
-  --primary-hover: #f39c12;
-  --secondary-color: #0b3457;
-  --bg-dark: #0a1e28;
-  --bg-darker: #050f14;
-  --text-light: #e1e9ee;
-  --border-color: rgba(255, 255, 255, 0.15);
-  --success-color: #2ecc71;
+  --primary-hover: #c25f27;
+  --secondary-color: #1f292f;
+  --bg-dark: #10181d;
+  --bg-darker: #0c1216;
+  --surface: #171f24;
+  --surface-2: #1f292f;
+  --text-light: #e8eef1;
+  --text-muted: #9aa7ad;
+  --border-color: #2a353c;
+  --success-color: #2ea86a;
+  --danger-color: #d64545;
 }
 
 body {
   width: 100%;
   min-height: 100vh;
-  background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-dark);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: white;
   overflow-x: hidden;
 }
@@ -36,12 +40,25 @@ button {
 
 button:hover {
   background: var(--primary-hover);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(216, 110, 49, 0.4);
 }
 
-button:active {
-  transform: translateY(-1px);
+button:focus-visible,
+input:focus-visible,
+.swatch:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Secondary button: same size as a primary button, quieter look. */
+button.secondary {
+  background: var(--surface-2);
+  color: var(--text-light);
+  border: 1px solid var(--border-color);
+}
+
+button.secondary:hover {
+  background: #263238;
+  border-color: #3a4a53;
 }
 
 /* ============================================
@@ -60,25 +77,19 @@ button:active {
 
 .home-page h1 {
   font-size: clamp(3rem, 10vw, 5rem);
-  margin-bottom: 20px;
-  background: linear-gradient(135deg, #d86e31, #f39c12, #e74c3c);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: titleGlow 3s ease-in-out infinite alternate;
-  text-shadow: 0 0 40px rgba(216, 110, 49, 0.3);
-  font-weight: 900;
-  letter-spacing: 2px;
+  margin-bottom: 8px;
+  color: var(--text-light);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
   text-align: center;
 }
 
-@keyframes titleGlow {
-  from {
-    filter: drop-shadow(0 0 15px rgba(216, 110, 49, 0.4));
-  }
-  to {
-    filter: drop-shadow(0 0 30px rgba(243, 156, 18, 0.8));
-  }
+.home-tagline {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 8px;
 }
 
 .home-page .actions {
@@ -95,28 +106,16 @@ button:active {
   font-size: 1.3rem;
   font-weight: 700;
   border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  position: relative;
-  overflow: hidden;
-  letter-spacing: 0.5px;
+  box-shadow: none;
+  letter-spacing: 0;
+  background: var(--surface);
+  color: var(--text-light);
+  border: 1px solid var(--border-color);
 }
 
-.home-page .actions button::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-.home-page .actions button:hover::before {
-  width: 300px;
-  height: 300px;
+.home-page .actions button:hover {
+  background: var(--surface-2);
+  border-color: var(--primary-color);
 }
 
 /* ============================================
@@ -144,10 +143,7 @@ button:active {
 
 .help h1 {
   font-size: clamp(2rem, 6vw, 3rem);
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-light);
 }
 
 .cancel {
@@ -173,17 +169,16 @@ button:active {
   width: 100%;
   max-width: 700px;
   padding: 40px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(15px);
-  border-radius: 20px;
-  border: 2px solid var(--border-color);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  background: var(--surface);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: none;
 }
 
 .instructions p {
-  font-size: 1.15rem;
-  line-height: 2;
-  text-align: justify;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-align: left;
   color: var(--text-light);
 }
 
@@ -199,8 +194,7 @@ button:active {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.8);
   z-index: 100;
   animation: fadeIn 0.3s ease;
 }
@@ -219,12 +213,12 @@ button:active {
   flex-direction: column;
   gap: 25px;
   padding: 45px;
-  background: linear-gradient(135deg, #0d6460, #0b3457);
-  border-radius: 24px;
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   width: 90%;
   max-width: 480px;
-  border: 2px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-color);
   animation: slideUp 0.4s ease;
   position: relative;
 }
@@ -267,17 +261,17 @@ button:active {
   padding: 18px;
   font-size: 1.1rem;
   border-radius: 12px;
-  border: 2px solid transparent;
-  background: white;
-  color: var(--secondary-color);
-  font-weight: 600;
+  border: 1px solid var(--border-color);
+  background: var(--bg-darker);
+  color: var(--text-light);
+  font-weight: 500;
   transition: all 0.3s ease;
 }
 
 .playcard input:focus {
   border-color: var(--primary-color);
   outline: none;
-  box-shadow: 0 0 0 4px rgba(216, 110, 49, 0.2);
+  box-shadow: 0 0 0 3px rgba(216, 110, 49, 0.25);
 }
 
 .playcard .button {
@@ -294,6 +288,7 @@ button:active {
   font-size: 0.95rem;
   border-radius: 10px;
   background: var(--secondary-color);
+  border: 1px solid var(--border-color);
 }
 
 /* ============================================
@@ -344,7 +339,6 @@ button:active {
 
 .rounds-controls button:hover {
   background: var(--primary-color);
-  transform: translateY(-2px);
 }
 
 /* ============================================
@@ -368,8 +362,6 @@ button:active {
 
 .difficulty-buttons button.active {
   background: var(--primary-color);
-  /* box-shadow: 0 0 25px rgba(216, 110, 49, 0.6); */
-  transform: scale(1.05);
 }
 
 /* ============================================
@@ -390,19 +382,19 @@ button:active {
   width: 100%;
   max-width: 420px;
   padding: 20px 25px;
-  background: linear-gradient(135deg, #e0e0e0, #c0c0c0);
-  border-radius: 18px;
-  border: 3px solid #555;
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  box-shadow: none;
 }
 
 .counter h3 {
   font-size: 1.1rem;
   text-transform: uppercase;
-  color: #222;
+  color: var(--text-light);
   max-width: 140px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -417,12 +409,12 @@ button:active {
   justify-content: center;
   gap: 12px;
   padding: 12px 28px;
-  background: var(--secondary-color);
+  background: var(--bg-darker);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   color: var(--text-light);
   font-size: 1.8rem;
   font-weight: 800;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .game-container {
@@ -435,7 +427,7 @@ button:active {
   background: var(--bg-darker);
   border-radius: 16px;
   padding: 8px;
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   position: relative;
 }
 
@@ -453,28 +445,9 @@ button:active {
   overflow: hidden;
 }
 
-.box::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  background: rgba(216, 110, 49, 0.2);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: width 0.4s, height 0.4s;
-}
-
-.box:hover:not(.filled)::before {
-  width: 100%;
-  height: 100%;
-}
-
 .box:hover:not(.filled) {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.12);
   border-color: var(--primary-color);
-  transform: scale(0.98);
 }
 
 .box.filled {
@@ -486,19 +459,16 @@ button:active {
   font-size: clamp(3.5rem, 10vw, 5rem);
   font-weight: 900;
   animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  text-shadow: none;
 }
 
 @keyframes popIn {
-  0% {
-    transform: scale(0) rotate(-180deg);
+  from {
+    transform: scale(0.85);
     opacity: 0;
   }
-  50% {
-    transform: scale(1.2) rotate(10deg);
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
+  to {
+    transform: scale(1);
     opacity: 1;
   }
 }
@@ -527,8 +497,7 @@ button:active {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.55);
   z-index: 50;
   border-radius: 16px;
   animation: fadeIn 0.5s ease;
@@ -542,8 +511,7 @@ button:active {
 
 .boxx {
   position: absolute;
-  background: linear-gradient(135deg, #2ecc71, #27ae60);
-  box-shadow: 0 0 30px #2ecc71, 0 0 60px #2ecc71;
+  background: var(--success-color);
   border-radius: 10px;
   animation: drawLine 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
@@ -621,23 +589,7 @@ button:active {
   font-size: clamp(2.5rem, 8vw, 4rem);
   text-align: center;
   font-weight: 900;
-  background: linear-gradient(135deg, #2ecc71, #f39c12, #e74c3c);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: winnerPulse 2s ease-in-out infinite;
-  text-shadow: 0 0 40px rgba(46, 204, 113, 0.5);
-}
-
-@keyframes winnerPulse {
-  0%, 100% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 20px rgba(46, 204, 113, 0.6));
-  }
-  50% {
-    transform: scale(1.05);
-    filter: drop-shadow(0 0 40px rgba(243, 156, 18, 0.8));
-  }
+  color: var(--text-light);
 }
 
 .winner-name {
@@ -661,8 +613,8 @@ button:active {
   padding: 22px;
   font-size: 1.3rem;
   font-weight: 700;
-  border-radius: 16px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  box-shadow: none;
 }
 
 /* ============================================
@@ -769,10 +721,7 @@ button:active {
 .history-header h2 {
   font-size: clamp(1.6rem, 5vw, 3rem);
   white-space: nowrap;
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-light);
 }
 
 .history-actions {
@@ -812,7 +761,7 @@ button:active {
 
 .history-date {
   font-size: 1.1rem;
-  color: var(--primary-hover);
+  color: var(--primary-color);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -836,8 +785,7 @@ button:active {
 }
 
 .history-item:hover {
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .history-label {
@@ -882,10 +830,7 @@ button:active {
 
 .replay-header h2 {
   font-size: clamp(2rem, 6vw, 3rem);
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-light);
 }
 
 .replay-board-container {
@@ -1010,9 +955,8 @@ button:active {
 }
 
 @keyframes trophyBounce {
-  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
-  60%  { transform: scale(1.15) rotate(5deg); opacity: 1; }
-  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
 }
 
 .winner-final-score {
@@ -1076,11 +1020,10 @@ button:active {
 
 .help-card {
   padding: 28px 32px;
-  background: rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(12px);
+  background: var(--surface);
   border-radius: 16px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: none;
 }
 
 .help-card h2 {
@@ -1112,12 +1055,12 @@ button:active {
 }
 
 .help-tip {
-  border-color: rgba(243, 156, 18, 0.35);
-  background: rgba(243, 156, 18, 0.06);
+  border-color: rgba(216, 110, 49, 0.4);
+  background: rgba(216, 110, 49, 0.08);
 }
 
 .help-tip h2 {
-  color: var(--primary-hover);
+  color: var(--primary-color);
 }
 
 /* ============================================
@@ -1143,10 +1086,7 @@ button:active {
 
 .leaderboard-header h2 {
   font-size: clamp(1.6rem, 5vw, 3rem);
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-light);
 }
 
 .lb-table {
@@ -1211,11 +1151,11 @@ button:active {
   text-align: center;
 }
 
-.lb-win    { color: #2ecc71; }
-.lb-loss   { color: #e74c3c; }
+.lb-win    { color: var(--success-color); }
+.lb-loss   { color: var(--danger-color); }
 .lb-draw   { color: #95a5a6; }
 .lb-total  { color: var(--text-light); }
-.lb-rate   { color: var(--primary-hover); }
+.lb-rate   { color: var(--primary-color); }
 
 /* ============================================
    PLAYER FORM - COLOR SWATCHES
@@ -1285,7 +1225,7 @@ button:active {
 
 .swatch:hover {
   transform: scale(1.2);
-  box-shadow: 0 0 8px rgba(255,255,255,0.3);
+  box-shadow: none;
 }
 
 .swatch.selected {
@@ -1319,7 +1259,6 @@ button:active {
 
 .timer-options button.active {
   background: var(--primary-color);
-  box-shadow: 0 0 14px rgba(216, 110, 49, 0.5);
 }
 
 /* ============================================
@@ -1407,7 +1346,7 @@ button:active {
 }
 
 .private-room-error {
-  color: #e74c3c;
+  color: var(--danger-color);
   font-size: 0.95rem;
   font-weight: 600;
   text-align: center;
@@ -1458,7 +1397,7 @@ button:active {
 }
 
 .timer-box.timer-urgent .timer-number {
-  color: #e74c3c;
+  color: var(--danger-color);
   animation: timerPulse 0.5s ease infinite alternate;
 }
 
