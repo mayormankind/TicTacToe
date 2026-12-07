@@ -96,7 +96,7 @@ export function OnlineGame({ playerName, matchType, roomCode, onBackToMenu, onMa
       <div class="online-game finding">
         <h2>Cannot Connect</h2>
         <p class="private-room-error">Could not reach the game server. Please try again.</p>
-        <button onClick={handleBackToMenu}>Back to Menu</button>
+        <button class="secondary" onClick={handleBackToMenu}>Back to Menu</button>
       </div>
     );
   }
@@ -107,7 +107,7 @@ export function OnlineGame({ playerName, matchType, roomCode, onBackToMenu, onMa
         <p class="winner-quote">Opponent Left</p>
         <p class="winner-name">{opponentName} disconnected from the match</p>
         <div class="actions">
-          <button onClick={handleBackToMenu}>Back to Menu</button>
+          <button class="secondary" onClick={handleBackToMenu}>Back to Menu</button>
         </div>
       </div>
     );
@@ -127,13 +127,13 @@ export function OnlineGame({ playerName, matchType, roomCode, onBackToMenu, onMa
           {rematchState === 'idle' && (
             <>
               <button onClick={offerRematch}>Rematch</button>
-              <button onClick={handleBackToMenu}>Back to Menu</button>
+              <button class="secondary" onClick={handleBackToMenu}>Back to Menu</button>
             </>
           )}
           {rematchState === 'waiting' && (
             <>
               <p class="rematch-status">Waiting for {opponentName}...</p>
-              <button onClick={handleBackToMenu}>Back to Menu</button>
+              <button class="secondary" onClick={handleBackToMenu}>Back to Menu</button>
             </>
           )}
           {rematchState === 'offered' && (
@@ -146,7 +146,7 @@ export function OnlineGame({ playerName, matchType, roomCode, onBackToMenu, onMa
           {rematchState === 'declined' && (
             <>
               <p class="rematch-status">Rematch declined</p>
-              <button onClick={handleBackToMenu}>Back to Menu</button>
+              <button class="secondary" onClick={handleBackToMenu}>Back to Menu</button>
             </>
           )}
         </div>

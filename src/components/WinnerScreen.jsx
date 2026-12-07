@@ -23,7 +23,7 @@ export function WinnerScreen({ winner, scores, playerNames, gameMode, difficulty
       )}
 
       <div class="actions">
-        <button onClick={onBackToMenu}>Back to Menu</button>
+        <button class="secondary" onClick={onBackToMenu}>Back to Menu</button>
         <button onClick={onPlayAgain}>Play again</button>
       </div>
     </div>
